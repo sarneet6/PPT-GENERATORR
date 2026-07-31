@@ -137,9 +137,10 @@ tab1,tab2,tab3 = st.tabs(["Generate Image",
                           "Generate PPT"])
 
 
-if (user input) and (leader_agent):
+if (user_input) and (leader_agent):
   # TAB 1 CODE :
   with tab2:
+  
     if st.button("Generate Image",key ="Gen-Image"):
       with st.spinner("Running agent"):
         try:
