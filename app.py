@@ -37,6 +37,7 @@ elif all(ALL_API):
                                             "gemini-2.5-flash-lite",
                                             "gemini-3.5-flash",
                                             "gemini-2.5-flash-lite"])
+  )
 else:
   st.sidebar.info("CHECK_API_KEYS")
 
@@ -122,12 +123,14 @@ def run_agent(leader_agent,query):
 
 #=====================Step 7: Agent call==========================
 # leader_agent creation
-leader_agent = create_agent(
+if all(ALL_API):
+  leader_agent = create_agent(
     model = model,
     tools = [search_latest_info,
              generate_image]
 )
-
+else:
+  st.info("Pass-ALL-API-KEYS and Rerun")
 #===================Step 8:Navar Streamlit=========================
 tab1,tab2,tab3 = st.tabs(["Generate Image",
                           "Fetcg Latest News",
@@ -176,11 +179,3 @@ with tab3:
                             mime = 'text/html')
         except Exception as err:
           st.error(err)
-        
-
-
-
-
-
-
-  
